@@ -1,24 +1,5 @@
 # PEPFOLD onchain — Anchor program
 
-Single Anchor program that anchors PEPFOLD's offchain pipeline to
-Solana. Defined per `PHASES.md` Track 2.
-
-Phase B (this commit) ships:
-- All five PDA schemas defined upfront (`GlobalConfig`, `AgentProfile`,
-  `RunState`, `RewardVault`, `CreatorClaim`). Phases C/D extend the
-  program in place rather than redeploying.
-- Two instructions used in Phase B:
-  - `initialize` — one-time write of `GlobalConfig` (sets the
-    attestation authority).
-  - `record_attestation` — writes a `RunState` PDA committing the
-    `sequence_sha256`, `report_sha256`, and `run_id` from
-    `analysis_audit` onchain. The worker calls this after every fold.
-
-Phase C/D instructions (`create_agent_profile`, `record_run_usage`,
-`distribute_rewards`, `claim_rewards`) are **not** yet implemented.
-The relevant account structs are defined so a future deploy doesn't
-have to migrate state.
-
 ## Layout
 
 ```
